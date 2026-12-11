@@ -1,1 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFOMUSIKCADAS | Underground, Hardcore, Metal, Rock & Punk Media</title>
+    <!-- Font bertema Punk, Grunge, & Brutalist -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Rubik+Glitch&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Icon Sosmed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #121215;
+            --accent-red: #e60023;
+            --accent-red-dark: #990017;
+            --text-white: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: 'Courier Prime', monospace;
+            overflow-x: hidden;
+            line-height: 1.6;
+            /* Efek tekstur grit/noise zine punk */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Marquee / Running Text khas Zine */
+        .marquee-bar {
+            background-color: var(--accent-red);
+            color: #000;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            padding: 6px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 3px solid #000;
+            text-transform: uppercase;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        /* Hero & Logo */
+        .logo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(230, 0, 35, 0.35));
+            transition: transform 0.2s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.03) rotate(-1.5deg);
+        }
+
+        .tagline {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-white);
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0px var(--accent-red);
+        }
+
+        /* Genre Tags */
+        .genre-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .tag {
+            background: #18181b;
+            border: 1px solid var(--accent-red);
+            color: var(--text-white);
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: rotate(-1deg);
+        }
+
+        .tag:nth-child(even) {
+            transform: rotate(1.5deg);
+            background: var(--accent-red);
+            color: #000;
+        }
+
+        /* Manifesto Box */
+        .manifesto {
+            background: var(--bg-card);
+            border: 2px dashed var(--border-color);
+            padding: 20px;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .manifesto::before {
+            content: "/// MEDIA & GIGS INFO ///";
+            display: block;
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Social Links Brutalist Buttons */
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            height: 2px;
+            width: 40px;
+            background: var(--accent-red);
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .punk-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 16px 24px;
+            border: 2px solid var(--text-white);
+            box-shadow: 5px 5px 0px var(--accent-red);
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.15s ease;
+        }
+
+        .punk-btn:hover {
+            background: var(--accent-red);
+            color: #000;
+            border-color: #000;
+            box-shadow: 2px 2px 0px var(--text-white);
+            transform: translate(3px, 3px);
+        }
+
+        .punk-btn i {
+            font-size: 1.5rem;
+        }
+
+        .punk-btn span.handle {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        /* Media Partner & Contact Card */
+        .contact-box {
+            background: #111;
+            border: 2px solid var(--accent-red);
+            padding: 28px 20px;
+            position: relative;
+            text-align: left;
+            box-shadow: 8px 8px 0px #1f1f23;
+        }
+
+        .contact-badge {
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            background: var(--accent-red);
+            color: #000;
+            font-family: 'Anton', sans-serif;
+            padding: 2px 12px;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .contact-box p.desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            margin-top: 6px;
+        }
+
+        .cp-details {
+            list-style: none;
+            margin-bottom: 24px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0;
+        }
+
+        .cp-details li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .cp-details li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cp-details strong {
+            color: var(--accent-red);
+            display: inline-block;
+            width: 110px;
+        }
+
+        .cta-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .cta-wa {
+            background: #25D366;
+            color: #000;
+        }
+
+        .cta-wa:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+        }
+
+        .cta-email {
+            background: transparent;
+            border-color: var(--text-white);
+            color: var(--text-white);
+        }
+
+        .cta-email:hover {
+            background: var(--text-white);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 540px) {
+            .cta-group {
+                grid-template-columns: 1fr;
+            }
+            .punk-btn {
+                padding: 14px 16px;
+                font-size: 1.05rem;
+            }
+            .punk-btn span.handle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Running Text Zine -->
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            SUPPORT YOUR LOCAL SCENE &bull; HARDCORE &bull; METAL &bull; ROCK &bull; PUNK &bull; UNDERGROUND MOVEMENT &bull; MEDIA PARTNER & GIGS INFO &bull; SUPPORT YOUR LOCAL SCENE &bull; HARDCORE &bull; METAL &bull; ROCK &bull; PUNK &bull; UNDERGROUND MOVEMENT &bull; MEDIA PARTNER & GIGS INFO &bull;
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Utama (Sesuai nama file di repo GitHub) -->
+        <div class="logo-wrapper">
+            <img src="IMG_20260727_180645_675-removebg-preview.png" alt="Logo Info Musik Cadas" class="logo-img">
+        </div>
+
+        <h1 class="tagline">Kanal Informasi Musik Bawah Tanah</h1>
+
+        <!-- Tag Genre -->
+        <div class="genre-tags">
+            <span class="tag">Hardcore</span>
+            <span class="tag">Metal</span>
+            <span class="tag">Rock</span>
+            <span class="tag">Punk</span>
+            <span class="tag">Underground</span>
+        </div>
+
+        <!-- Manifesto Singkat -->
+        <div class="manifesto">
+            Menyuarakan distorsi, merangkum pergerakan skena lokal, info gigs, rilis album, hingga liputan kolektif independen tanpa kompromi.
+        </div>
+
+        <!-- Kanal Sosmed Utama -->
+        <h2 class="section-title">Kanal Resmi</h2>
+        <div class="links-grid">
+            <a href="https://www.instagram.com/infomusikcadas?igsh=NWJob3Vrd2N0dm45&utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener noreferrer" class="punk-btn">
+                <div><i class="fa-brands fa-instagram"></i> &nbsp;INSTAGRAM</div>
+                <span class="handle">@infomusikcadas &rarr;</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@infomusikcadass?_r=1&_t=zs-94iytytd9fb" target="_blank" rel="noopener noreferrer" class="punk-btn">
+                <div><i class="fa-brands fa-tiktok"></i> &nbsp;TIKTOK</div>
+                <span class="handle">@infomusikcadass &rarr;</span>
+            </a>
+
+            <a href="https://m.youtube.com/@infomusikcadas" target="_blank" rel="noopener noreferrer" class="punk-btn">
+                <div><i class="fa-brands fa-youtube"></i> &nbsp;YOUTUBE</div>
+                <span class="handle">@infomusikcadas &rarr;</span>
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61587740617340" target="_blank" rel="noopener noreferrer" class="punk-btn">
+                <div><i class="fa-brands fa-facebook"></i> &nbsp;FACEBOOK</div>
+                <span class="handle">Info Musik Cadas &rarr;</span>
+            </a>
+        </div>
+
+        <!-- Kontak Perwakilan / Media Partner -->
+        <div class="contact-box">
+            <span class="contact-badge">Media Partner & Submission</span>
+            <p class="desc">Butuh publikasi event/gigs, promo rilisan baru band lu, atau kerja sama media partner? Langsung kontak perwakilan kami:</p>
+            
+            <ul class="cp-details">
+                <li><strong>CP / PIC:</strong> Gojin (Founder)</li>
+                <li><strong>WhatsApp:</strong> 0851-8763-5504</li>
+                <li><strong>Email:</strong> infomusikcadas@gmail.com</li>
+            </ul>
+
+            <div class="cta-group">
+                <a href="https://wa.me/6285187635504?text=Halo%20Gojin%20(infomusikcadas),%20mau%20tanya%20info%20media%20partner%20/%20submit%20rilisan..." target="_blank" rel="noopener noreferrer" class="cta-btn cta-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                </a>
+                <a href="mailto:infomusikcadas@gmail.com?subject=Media%20Partner%20/%20Press%20Release%20-%20infomusikcadas" class="cta-btn cta-email">
+                    <i class="fa-solid fa-envelope"></i> Kirim Email
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 <strong>INFOMUSIKCADAS</strong>. Built for the Underground Scene.
+        </footer>
+    </div>
+
+</body>
+</html>
